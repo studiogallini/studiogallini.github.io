@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy · Studio Gallini</title>
+<meta name="description" content="Informativa sul trattamento dei dati personali del sito dello Studio Gallini.">
+<link rel="canonical" href="https://www.studiogallini.it/privacy-policy/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Studio Gallini">
+<meta property="og:title" content="Privacy policy · Studio Gallini">
+<meta property="og:description" content="Informativa sul trattamento dei dati personali del sito dello Studio Gallini.">
+<meta property="og:url" content="https://www.studiogallini.it/privacy-policy/">
+<meta name="theme-color" content="#742377">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/outfit-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/outfit-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+
+
+</head>
+<body>
+<a class="skip" href="#contenuto">Vai al contenuto</a>
+<header class="testata">
+  <div class="wrap testata__in">
+    <a href="/" class="testata__logo" aria-label="Studio Gallini, home page">
+      <img src="/assets/img/logo-colore.svg" alt="Studio Gallini" width="137" height="52">
+    </a>
+    <div class="menu">
+      <button type="button" class="menu__btn" aria-expanded="false" aria-controls="menu-voci" aria-label="Apri il menu">
+        <span class="menu__icona" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav class="menu__voci" id="menu-voci" aria-label="Menu principale">
+        <a href="/#studio">Lo studio</a>
+        <a href="/#servizi">Servizi</a>
+        <a href="/#metodo">Come lavoriamo</a>
+        <a href="/#contatti">Contatti</a>
+        <a href="/#contatti" class="btn btn--piccolo">Prenota una consulenza</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="contenuto">
+<section class="sezione pagina-legale">
+  <div class="wrap wrap--stretto">
+    <p class="etichetta">Studio Gallini</p>
+    <h1>Privacy policy</h1>
+    
+      <div class="avviso">
+  <p><strong>Testo in preparazione.</strong> L'informativa completa sul trattamento dei dati personali verrà pubblicata qui tramite iubenda prima della messa online del sito.</p>
+  <p>Titolare del trattamento: Cristina Gallini, Via G. Galilei 6, 21016 Luino (VA) · <a href="mailto:c.gallini@studiogallini.it">c.gallini@studiogallini.it</a></p>
+</div>
+
+    
+  </div>
+</section>
+
+</main>
+
+<div class="fascia-pattern" aria-hidden="true"></div>
+<footer class="piede">
+  <div class="wrap piede__in">
+    <div class="piede__dati">
+      <img src="/assets/img/logo-bianco.svg" alt="Studio Gallini" width="148" height="56">
+      <p>Cristina Gallini · Commercialista<br>
+      Iscritta all&#39;ODCEC di Milano n° 8411 · P.IVA [00000000000]<br>
+      Via G. Galilei 6, 21016 Luino (VA) · PEC [indirizzo PEC]</p>
+    </div>
+    <nav class="piede__link" aria-label="Informazioni legali">
+      <a href="/privacy-policy/">Privacy policy</a>
+      <a href="/cookie-policy/">Cookie policy</a>
+      
+    </nav>
+  </div>
+  <div class="wrap piede__copy">© 2026 Studio Gallini · studiogallini.it</div>
+</footer>
+<script>
+  // Menu mobile: apre e chiude l'elenco delle voci
+  (function () {
+    var btn = document.querySelector('.menu__btn'), menu = document.querySelector('.menu');
+    function imposta(aperto) { menu.classList.toggle('aperto', aperto); btn.setAttribute('aria-expanded', aperto); btn.setAttribute('aria-label', aperto ? 'Chiudi il menu' : 'Apri il menu'); }
+    btn.addEventListener('click', function () { imposta(!menu.classList.contains('aperto')); });
+    document.querySelectorAll('.menu__voci a').forEach(function (a) { a.addEventListener('click', function () { imposta(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') imposta(false); });
+  })();
+</script>
+<script>
+  // Movimento: comparsa degli elementi allo scorrimento, parallasse leggera, ombra della testata
+  (function () {
+    var ridotto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var els = document.querySelectorAll('.reveal');
+    if (ridotto || !('IntersectionObserver' in window)) {
+      els.forEach(function (e) { e.classList.add('visibile'); });
+    } else {
+      var io = new IntersectionObserver(function (voci) {
+        voci.forEach(function (v) { if (v.isIntersecting) { v.target.classList.add('visibile'); io.unobserve(v.target); } });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+      els.forEach(function (e) { io.observe(e); });
+    }
+    var testata = document.querySelector('.testata');
+    var strati = ridotto ? [] : Array.prototype.slice.call(document.querySelectorAll('[data-profondita]'));
+    var inAttesa = false;
+    function aggiorna() {
+      inAttesa = false;
+      var y = window.scrollY;
+      testata.classList.toggle('scorre', y > 8);
+      var h = window.innerHeight;
+      strati.forEach(function (s) {
+        var r = s.parentElement.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > h + 200) return;
+        var centro = r.top + r.height / 2 - h / 2;
+        s.style.transform = 'translate3d(0,' + (centro * parseFloat(s.dataset.profondita)).toFixed(1) + 'px,0)';
+      });
+    }
+    window.addEventListener('scroll', function () { if (!inAttesa) { inAttesa = true; requestAnimationFrame(aggiorna); } }, { passive: true });
+    aggiorna();
+  })();
+</script>
+</body>
+</html>
